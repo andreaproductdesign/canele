@@ -329,12 +329,12 @@ button:focus-visible, .cta:focus-visible { outline: 2px solid var(--accent); out
     inner: {
       label: "Struttura interna",
       groups: [
-        { title: "Legno stampato", items: [
+        { title: "Legno", items: [
           { id: "betulla",  name: "Betulla",  hex: "#BFA574", finish: "Legno · opaco a strati", speck: 1.0, varia: 0.06 },
           { id: "rovere",   name: "Rovere bianco", hex: "#E2D2B2", finish: "Legno · opaco a strati", speck: 1.0, varia: 0.06 },
           { id: "noce",     name: "Noce",     hex: "#6B5B4C", finish: "Legno · opaco a strati", speck: 0.8, varia: 0.08 }
         ] },
-        { title: "Colore", items: [
+        { title: "Plastica", items: [
           { id: "nero",    name: "Nero",          hex: "#1E1E1F", finish: "Opaco a strati", speck: 0, varia: 0.02 },
           { id: "blu",     name: "Blu notte",     hex: "#2E3A56", finish: "Opaco a strati", speck: 0, varia: 0.02 },
           { id: "bianco",  name: "Bianco",        hex: "#F1EFEA", finish: "Opaco a strati", speck: 0, varia: 0.02 },
@@ -862,11 +862,11 @@ button:focus-visible, .cta:focus-visible { outline: 2px solid var(--accent); out
     sheetAnim = { raf: 0 };
     // easeOutBack: supera la posizione finale di circa il 9% e torna indietro
     var c1 = 1.6, c3 = c1 + 1;
-    (function step(now) {
-      var t = Math.min(1, (now - t0) / dur), u = t - 1, e = 1 + c3 * u * u * u + c1 * u * u;
+    (function step() {
+      var t = Math.min(1, Math.max(0, (performance.now() - t0) / dur)), u = t - 1, e = 1 + c3 * u * u * u + c1 * u * u;
       setSheet(from + (to - from) * e);
       if (t < 1) sheetAnim.raf = requestAnimationFrame(step); else sheetAnim = null;
-    })(t0);
+    })();
   }
   var drag = null, suppressClick = false;
   panelEl.addEventListener("pointerdown", function (ev) {
